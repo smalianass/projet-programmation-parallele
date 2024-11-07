@@ -1,93 +1,78 @@
 # Projet Programmation Parallèle M1 24-25
 
+(uniquement pour les étudiants n'ayant pas suivi cette matière en L3 info)
 
 
-## Getting started
+## Description générale
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Il s'agira de paralléliser un code de simulation de la propagation d'une
+épidémie, très simple : une ensemble de cellules est placé sur une grille 2D
+de taille*taille, et chaque cellule peut avoir trois états. L'état SAIN
+peut devenir INFECTE (par une cellule voisine), puis elle peut passer de
+l'état INFECTE à l'état GUERI après un certain temps.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+Le code de départ que vous devrez paralléliser vous est donné sur ce git.
+Commencez par lire et comprendre le fonctionnement de ce code.
 
-## Add your files
+Utilisez le serveur discord (le lien d'inscription est sur la page moodle)
+pour poser vos questions éventuelles.
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
 
-```
-cd existing_repo
-git remote add origin https://git.unistra.fr/loechner/projet-programmation-parallele-m1-24-25.git
-git branch -M main
-git push -uf origin main
-```
+## Parallélisation en OpenMP
 
-## Integrate with your tools
+Faites une parallélisation de ce code en OpenMP, en partageant simplement la
+grille en blocs de taille fixe.
 
-- [ ] [Set up project integrations](https://git.unistra.fr/loechner/projet-programmation-parallele-m1-24-25/-/settings/integrations)
+Vérifiez que vous obtenez les mêmes résultats.
 
-## Collaborate with your team
+Faites des mesures de performance pour vérifier que votre parallélisation est
+efficace.
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
 
-## Test and Deploy
+## Parallélisation en MPI
 
-Use the built-in continuous integration in GitLab.
+Il s'agira ensuite de paralléliser ce code en MPI afin de pouvoir l'exécuter
+sur un cluster, comme par exemple celui mis à votre disposition
+(vmCalculParallelegrpx-y).
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+Vous écrirez un code MPI qui respecte les dépendances. Attention, à chaque pas
+de temps (boucle sur jour dans le code), il est nécessaire de connaître l'état
+des lignes voisines (au-dessus et en-dessous) de la ligne courante. Il faudra
+donc effectuer des transmissions de lignes entre processus voisin s'ils traitent
+des lignes différentes.
 
-***
+Attention également à la taille de la grille, si elle n'est pas un multiple du
+nombre de processus, il faudra gérer les lignes supplémentaires de manière
+intelligente (le plus simplement possible) !
 
-# Editing this README
+Vérifiez la validité de votre code, puis faites des mesures de performance.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+**Note.**
+Pour lancer votre programme utilisant MPI *et* OpenMP sur le cluster de VMs,
+vous utiliserez l'option suivante qui lance un
+processus MPI par noeud *et* OpenMP utilisera les différents coeurs
+disponibles sur le noeud : `mpirun --map-by ppr:1:node`.
+Si vous n'utilisez pas cette otion, MPI prendra tous les coeurs en lançant
+plusieurs processus par noeud, et OpenMP sera inutilisé.
 
-## Suggestions for a good README
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## Rapport et instructions de dépôt
 
-## Name
-Choose a self-explaining name for your project.
+Vous écrirez un rapport de quelques pages (5 max) présentant votre méthode de
+parallélisation de ce code, les éventuelles difficultés que vous avez
+rencontrées, et vos mesures de performances.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+Vous déposerez les deux fichiers : code source (`prop_ep_par.c`) et rapport
+(`rapport.pdf`) sur moodle, **sans faire d'archive**.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+Ne faites qu'un seul dépôt par binôme.
+N'oubliez pas d'indiquer les noms des deux participants au projet dans le
+rapport et dans le code source.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## Barême
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+* 5/20 : bon fonctionnement de votre solution parallèle (OpenMP+MPI)
+* 5/20 : performance de votre solution (si elle fonctionne bien sûr)
+* 5/20 : élégance et simplicité de votre solution
+* 5/20 : rapport et mesures de performance
