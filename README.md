@@ -31,7 +31,8 @@ efficace.
 
 ## Parallélisation en MPI
 
-Il s'agira ensuite de paralléliser ce code en MPI afin de pouvoir l'exécuter
+Il s'agira ensuite de paralléliser ce code en MPI *et OpenMP*
+afin de pouvoir l'exécuter
 sur un cluster, comme par exemple le cluster de VMs mis à votre disposition
 (vmCalculParallelegrpx-y).
 
