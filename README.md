@@ -1,13 +1,13 @@
 # Projet Programmation Parallèle M1 24-25
 
-(uniquement pour les étudiants n'ayant pas suivi cette matière en L3 info)
+(uniquement pour les étudiants n'ayant pas encore suivi cette matière en L3 info)
 
 
 ## Description générale
 
 Il s'agira de paralléliser un code de simulation de la propagation d'une
 épidémie, très simple : une ensemble de cellules est placé sur une grille 2D
-de taille*taille, et chaque cellule peut avoir trois états. L'état SAIN
+de taille * taille, et chaque cellule peut avoir trois états. L'état SAIN
 peut devenir INFECTE (par une cellule voisine), puis elle peut passer de
 l'état INFECTE à l'état GUERI après un certain temps.
 
@@ -32,28 +32,38 @@ efficace.
 ## Parallélisation en MPI
 
 Il s'agira ensuite de paralléliser ce code en MPI afin de pouvoir l'exécuter
-sur un cluster, comme par exemple celui mis à votre disposition
+sur un cluster, comme par exemple le cluster de VMs mis à votre disposition
 (vmCalculParallelegrpx-y).
 
 Vous écrirez un code MPI qui respecte les dépendances. Attention, à chaque pas
 de temps (boucle sur jour dans le code), il est nécessaire de connaître l'état
 des lignes voisines (au-dessus et en-dessous) de la ligne courante. Il faudra
-donc effectuer des transmissions de lignes entre processus voisin s'ils traitent
-des lignes différentes.
+donc effectuer des transmissions de lignes entre processus voisins s'ils
+traitent des lignes différentes.
 
 Attention également à la taille de la grille, si elle n'est pas un multiple du
 nombre de processus, il faudra gérer les lignes supplémentaires de manière
-intelligente (le plus simplement possible) !
+intelligente. Souvent, la manière la plus simple est la plus efficace !
 
-Vérifiez la validité de votre code, puis faites des mesures de performance.
+Vérifiez la validité de votre code parallèle en comparant les fichiers de
+sortie avec ceux obtenus par la version séquentielle. Vous pouvez faire cela
+sur votre machine personnelle ou sur un ordinateur mis à votre disposition à
+l'université.
 
-**Note.**
+Puis faites des mesures de performance et commentez.
+
+**Note 1.**
 Pour lancer votre programme utilisant MPI *et* OpenMP sur le cluster de VMs,
-vous utiliserez l'option suivante qui lance un
+vous utiliserez l'option suivante, qui lance un
 processus MPI par noeud *et* OpenMP utilisera les différents coeurs
 disponibles sur le noeud : `mpirun --map-by ppr:1:node`.
 Si vous n'utilisez pas cette otion, MPI prendra tous les coeurs en lançant
 plusieurs processus par noeud, et OpenMP sera inutilisé.
+
+**Note 2.**
+Évitez d'utiliser le cluster pour *développer* votre code parallèle. Il est
+réservé aux mesures de performances. Vérifiez qu'il n'est pas utilisé par
+quelqu'un d'autre avant de lancer vos mesures.
 
 
 ## Rapport et instructions de dépôt
