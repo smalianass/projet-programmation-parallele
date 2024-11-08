@@ -43,14 +43,14 @@ traitent des lignes différentes.
 
 Attention également à la taille de la grille, si elle n'est pas un multiple du
 nombre de processus, il faudra gérer les lignes supplémentaires de manière
-intelligente. Souvent, la manière la plus simple est la plus efficace !
+intelligente.
+Souvent, la manière la plus simple de l'écrire est la plus efficace !
 
 Vérifiez la validité de votre code parallèle en comparant les fichiers de
 sortie avec ceux obtenus par la version séquentielle. Vous pouvez faire cela
-sur votre machine personnelle ou sur un ordinateur mis à votre disposition à
-l'université.
+sur votre machine personnelle ou sur un ordinateur de l'université.
 
-Puis faites des mesures de performance et commentez.
+Puis faites des mesures de performance sur le cluster de VMs et commentez.
 
 **Note 1.**
 Pour lancer votre programme utilisant MPI *et* OpenMP sur le cluster de VMs,
@@ -66,8 +66,8 @@ réservé aux mesures de performances. Vérifiez qu'il n'est pas utilisé par
 quelqu'un d'autre avant de lancer vos mesures.
 
 **Note 3.**
-Temps de référence que j'ai obtenu sur le cluster de VMs pour le test
-[5000 10 2000] (test (4), voir le code source) :
+Temps de référence que j'ai obtenu pour le test [5000 10 2000]
+(test (4), voir le code source) :
 
 - séquentiel : 248s
 - OpenMP sur 4 coeurs : 65s
@@ -89,7 +89,10 @@ rapport et dans le code source.
 
 ## Barême
 
-* 5/20 : bon fonctionnement de votre solution parallèle (OpenMP+MPI)
-* 5/20 : performance de votre solution (si elle fonctionne bien sûr)
-* 5/20 : élégance et simplicité de votre solution
-* 5/20 : rapport et mesures de performance
+* 5/20 : bon fonctionnement de votre solution parallèle (OpenMP+MPI).
+* 5/20 : performance de votre solution, si elle fonctionne bien sûr !
+* 5/20 : élégance et simplicité de votre solution.
+Pour référence, le diff entre mon corrigé MPI+OpenMP et la version d'origine
+est d'environ 100 lignes (y compris le main(), et je ne suis pas avare en
+sauts de lignes et indentation).
+* 5/20 : rapport et mesures de performance.
