@@ -65,6 +65,13 @@ plusieurs processus par noeud, et OpenMP sera inutilisé.
 réservé aux mesures de performances. Vérifiez qu'il n'est pas utilisé par
 quelqu'un d'autre avant de lancer vos mesures.
 
+**Note 3.**
+Temps de référence que j'ai obtenu sur le cluster de VMs pour le test
+[5000 10 2000] (test (4), voir le code source) :
+
+- séquentiel : 248s
+- OpenMP sur 4 coeurs : 65s
+- MPI+OpenMP sur 30*4 coeurs : 5.1s
 
 ## Rapport et instructions de dépôt
 
